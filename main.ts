@@ -11,6 +11,9 @@ const length = [...ENTRY].length;
 if (length < 1 || length > MAX_CHARS) {
   throw new Error(`entry is ${length} characters, must be 1-${MAX_CHARS}`);
 }
+if (ENTRY !== ENTRY.trim()) {
+  throw new Error("entry has leading or trailing whitespace");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
